@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BAUA Chatbot — Your personal AI assistant powered by GPT-OSS-120B.">
+  <title>YOUR CHATBOT — AI ASSISTANT</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- ====== SIDEBAR ====== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <span class="brand-name">GPT</span>
+        </div>
+      </div>
+
+      <button class="new-chat-btn" id="new-chat-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        NEW CHAT
+      </button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <p class="sidebar-label">RECENT</p>
+          <button class="clear-history-btn" id="clear-history-btn" type="button" title="Clear all chat history">
+            CLEAR ALL
+          </button>
+        </div>
+        <div class="chat-history" id="chat-history">
+          <div class="history-item active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg>
+            <span>NEW CONVERSATION</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="model-badge">
+          <span class="model-dot"></span>
+          GPT-OSS-120B
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <h1 class="topbar-title">CHATBOT</h1>
+        <div class="topbar-status">
+          <span class="status-dot"></span>
+          ONLINE
+        </div>
+      </header>
+
+      <!-- Chat area -->
+      <div class="chat-area" id="chat-area">
+        <div class="chat-scroll">
+          <div class="chat-messages" id="chat-messages">
+
+            <!-- Welcome screen -->
+            <div class="welcome" id="welcome-screen">
+              <div class="welcome-avatar">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#iconGrad)" stroke-width="1.5">
+                  <defs>
+                    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#a78bfa" />
+                      <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <h2 class="welcome-title">HI, I'M YOUR PERSONAL ASSISTANT</h2>
+              <p class="welcome-subtitle">Your AI assistant powered by ultra-fast Groq inference.<br>Ask me anything —
+                I'm here to help.</p>
+
+              <div class="welcome-grid">
+                <button class="welcome-card"
+                  onclick="useSuggestion('Explain how machine learning works in simple terms')">
+                  <div class="card-icon">🧠</div>
+                  <div class="card-text">
+                    <strong>Explain concepts</strong>
+                    <span>Machine learning basics</span>
+                  </div>
+                </button>
+                <button class="welcome-card" onclick="useSuggestion('Write a Python script to fetch data from an API')">
+                  <div class="card-icon">💻</div>
+                  <div class="card-text">
+                    <strong>Write code</strong>
+                    <span>Python API integration</span>
+                  </div>
+                </button>
+                <button class="welcome-card" onclick="useSuggestion('Help me brainstorm a name for my tech startup')">
+                  <div class="card-icon">💡</div>
+                  <div class="card-text">
+                    <strong>Brainstorm ideas</strong>
+                    <span>Creative startup names</span>
+                  </div>
+                </button>
+                <button class="welcome-card" onclick="useSuggestion('Summarize the key principles of clean code')">
+                  <div class="card-icon">📖</div>
+                  <div class="card-text">
+                    <strong>Summarize topics</strong>
+                    <span>Clean code principles</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Typing indicator -->
+            <div class="typing-indicator" id="typing-indicator">
+              <div class="msg-avatar ai-avatar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <div class="typing-bubble">
+                <div class="typing-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Input area -->
+      <div class="input-area">
+        <div class="input-container">
+          <textarea id="chat-input" placeholder="Message BAUA..." rows="1" autocomplete="off"></textarea>
+          <button id="send-btn" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">GPT can make mistakes. Verify important information.</p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Error toast -->
+  <div class="error-toast" id="error-toast"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+
+</html>
